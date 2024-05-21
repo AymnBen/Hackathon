@@ -8,7 +8,7 @@ import { Link } from "react-router-dom";
 const Navbar = () => {
   return (
     <section className="px-10 flex items-center justify-end h-full">
-      <div className="flex items-center gap-10">
+      <div className="flex items-center gap-10 relative">
         <div>
           <button className="text-red-600">
             <MdOutlinePowerSettingsNew size={40} />
@@ -29,16 +29,6 @@ const Navbar = () => {
             <MdNotificationsNone size={40} />
           </button>
         </div>
-        <ul className="notification">
-          <li>
-            <div>
-
-            </div>
-            Vous avez un nouvelle offre
-          </li>
-          <li></li>
-          <li></li>
-        </ul>
       </div>
     </section>
   )

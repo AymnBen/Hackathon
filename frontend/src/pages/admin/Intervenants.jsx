@@ -41,14 +41,10 @@ const Intervenants = () => {
     setSelectedEtab(null);
   };
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setIntervenant({ ...intervenant, [name]: value });
-  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    
+
     setIntervenant({
       matricule: intervenant.matricule,
       nom: intervenant.nom,
