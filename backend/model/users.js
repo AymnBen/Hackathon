@@ -21,8 +21,7 @@ const UserSchema = new Schema({
 
   },
   remember_token: { 
-    type: String, 
-    maxlength: 100 
+    type: String
 
   },
   created_at: { 
