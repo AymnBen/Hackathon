@@ -4,7 +4,8 @@ import ContactUs from "./container/ContactUs";
 import Home from "./container/Home";
 import OurFeatures from "./container/OurFeatures";
 import Testimonials from "./container/Testimonials";
-import { FaArrowUp } from "react-icons/fa";
+import { FaArrowUp, FaQq } from "react-icons/fa";
+import FAQs from "./container/FAQs";
 
 const HomePage = () => {
   const [backToTop, setBackToTop] = useState(false)
@@ -30,6 +31,7 @@ const HomePage = () => {
       <Home />
       <OurFeatures />
       <Testimonials />
+      <FAQs />
       <ContactUs />
       {
         backToTop && <button onClick={scrollUp} className="fixed bottom-12 bg-[#1B1B1B] size-12 rounded-lg flex items-center justify-center right-12">
