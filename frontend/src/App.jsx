@@ -9,6 +9,7 @@ import IntervenantForm from "./components/IntervenantLForm";
 import IntervenantModal from "./components/ModalIntervenat";
 import RegisterEnt from "./pages/auth/RegistreEntr";
 import RegisterEtb from "./pages/auth/RegistreEtab";
+import Entreprises from "./pages/admin/Entreprises";
 
 const App = () => {
 
@@ -22,6 +23,7 @@ return (
           <Route path="/profile" element={<Profile/>}/>
           <Route path="/admin/gestion-formateurs" element={<Formateurs/>}/>
           <Route path="/admin/gestion-etablissements" element={<Etablissements/>}/>
+          <Route path="/admin/gestion-entreprises" element={<Entreprises/>}/>
         </Routes>
       </BrowserRouter>
    </>
