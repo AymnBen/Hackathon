@@ -1,20 +1,8 @@
 import React, { useState } from "react";
 import { FaTimes } from "react-icons/fa";
 
-const IntervenantInfo = ({ isOpen, onClose }) => {
+const IntervenantInfo = ({ isOpen, onClose, intervenant }) => {
   if (!isOpen) return null;
-  const [intervenant, setIntervenant] = useState({
-    matricule: 'MAT123',
-    nom: 'test',
-    prenom: 'test',
-    email: 'test@gmail.com',
-    adresse: 'test',
-    telephone: '0629292929',
-    date_naissance: '2001-09-01',
-    genre: 'M',
-    lieu_affectation: 'Casablanca, Isfo',
-    type_intervenant: 'interne',
-  });
   return (
     <div className="fixed inset-0 flex justify-center items-center h-screen px-10 font-poppins cursor-cell">
       <div className="bg-[#fefefe] rounded-lg shadow-md w-2/4 px-10 py-10">
@@ -39,7 +27,7 @@ const IntervenantInfo = ({ isOpen, onClose }) => {
             </div>
             <div>
               <label className="text-xl font-medium">Matricule:</label>
-              <p className="text-lg text-[#999999] font-semibold">{intervenant.matricule} mois</p>
+              <p className="text-lg text-[#999999] font-semibold">{intervenant.matricule}</p>
             </div>
             <div>
               <label className="text-xl font-medium">Adresse:</label>

@@ -2,18 +2,25 @@ import React, { useState } from 'react';
 import axios from 'axios';
 
 const IntervenantForm = () => {
-    const [intervenant, setIntervenant] = useState({
-        matricule: '',
-        nom: '',
-        prenom: '',
-        email: '',
-        adresse: '',
-        telephone: '',
-        date_naissance: '',
-        genre: '',
-        lieu_affectation: '',
-        type_intervenant: 'interne',
-    });
+    const [intervenant, setIntervenant] = useState({});
+
+    const fetchIntervenant = async (id) => {
+        try {
+            const res = await axios.get('http://localhost:9000/api/intervenant/getByid/' + id)
+            setIntervenant(res.data)
+            setIsModalOpen(true)
+        } catch (error) {
+            console.log(error);
+        }
+    }
+
+    const handleUpdate = async (id) => {
+        try {
+            const res = await axios.put('http://localhost:9000/api/intervenant/update/' + id)
+        } catch (error) {
+            console.log(error);
+        }
+    }
 
     const handleChange = (e) => {
         setIntervenant({ ...intervenant, [e.target.name]: e.target.value });
@@ -26,7 +33,7 @@ const IntervenantForm = () => {
 
     return (
         <div id='auth' className="flex h-screen items-center justify-center font-poppins bg-gray-100">
-            
+
             <form onSubmit={handleSubmit} className="w-3/4 bg-white p-10 rounded-lg shadow-lg">
                 <h1 className="text-2xl font-bold text-center mb-6">Create An account</h1>
 

@@ -4,24 +4,15 @@ import { useEffect, useRef, useState } from "react";
 import etablissementData from "../../data/etablissementData";
 import { FaPen, FaTrash } from "react-icons/fa6";
 import IntervenantInfo from "../../components/IntervenantInfo";
+import axios from "axios";
 
 const Intervenants = () => {
   const containerRef = useRef(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [intervenantModal, setIntervenantModal] = useState(false);
 
-  const [intervenant, setIntervenant] = useState({
-    matricule: 'MAT123',
-    nom: 'test',
-    prenom: 'test',
-    email: 'test@gmail.com',
-    adresse: 'test',
-    telephone: '0629292929',
-    date_naissance: '2001-09-01',
-    genre: 'M',
-    lieu_affectation: 'Casablanca, Isfo',
-    type_intervenant: 'interne',
-  });
+  const [intervenants, setIntervenants] = useState([]);
+  const [intervenant, setIntervenant] = useState({});
 
   useEffect(() => {
     const containerHeight = containerRef.current.clientHeight;
@@ -49,24 +40,39 @@ const Intervenants = () => {
     }));
   };
 
+  const fetchIntervenants = async () => {
+    try {
+      const res = await axios.get('http://localhost:9000/api/intervenant/getAll')
+      setIntervenant(res.data)
+    } catch (error) {
+      console.log(error);
+    }
+  }
+  const fetchIntervenant = async (id) => {
+    try {
+      const res = await axios.get('http://localhost:9000/api/intervenant/getByid/' + id)
+      setIntervenant(res.data)
+      setIsModalOpen(true)
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
+
+
+
   const handleSubmit = (e) => {
     e.preventDefault();
     setIntervenantModal(false);
   };
-  const handleDelete = () => {
-    setIntervenant({
-      matricule: '',
-      nom: '',
-      prenom: '',
-      email: '',
-      adresse: '',
-      telephone: '',
-      date_naissance: '',
-      genre: '',
-      lieu_affectation: '',
-      type_intervenant: '',
-    })
+  const handleDelete = async (id) => {
+    try {
+      const res = await axios.get('http://localhost:9000/api/intervenant/delete/' + id)
+    } catch (error) {
+      console.log(error);
+    }
   }
+
 
   return (
     <UserLayout>
@@ -97,25 +103,27 @@ const Intervenants = () => {
                     </thead>
                     <tbody>
                       {
-                        intervenant && (
-                          <tr>
-                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-800">{intervenant.nom}</td>
-                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-800">{intervenant.matricule}</td>
-                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-800">{intervenant.email}</td>
-                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-800">{intervenant.telephone}</td>
-                            <td className="px-6 py-4 flex justify-start items-center gap-5 whitespace-nowrap font-medium text-2xl">
-                              <button className="text-[#00BAAF] text-xl" onClick={() => handleOpenModal()}>
-                                <FaInfo />
-                              </button>
-                              <button className="text-[#204AC0] text-xl" onClick={() => setIntervenantModal(!intervenantModal)}>
-                                <FaPen />
-                              </button>
+                        intervenants && (
+                          intervenants.map((interv, index) => (
+                            <tr key={index}>
+                              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-800">{interv.nom}</td>
+                              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-800">{interv.matricule}</td>
+                              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-800">{interv.email}</td>
+                              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-800">{interv.telephone}</td>
+                              <td className="px-6 py-4 flex justify-start items-center gap-5 whitespace-nowrap font-medium text-2xl">
+                                <button className="text-[#00BAAF] text-xl" onClick={()=>fetchIntervenant(id)}>
+                                  <FaInfo />
+                                </button>
+                                <button className="text-[#204AC0] text-xl" onClick={() => setIntervenantModal(!intervenantModal)}>
+                                  <FaPen />
+                                </button>
 
-                              <button onClick={() => handleDelete()} className="text-red-600 text-xl">
-                                <FaTrash />
-                              </button>
-                            </td>
-                          </tr>
+                                <button onClick={()=>handleDelete(id)} className="text-red-600 text-xl">
+                                  <FaTrash />
+                                </button>
+                              </td>
+                            </tr>
+                          ))
                         )
                       }
                     </tbody>
@@ -244,7 +252,7 @@ const Intervenants = () => {
           </div>
         </div>
       )}
-      {isModalOpen && <IntervenantInfo isOpen={isModalOpen} onClose={handleCloseModal} />}
+      {isModalOpen && <IntervenantInfo intervenant={intervenant} isOpen={isModalOpen} onClose={handleCloseModal} />}
     </UserLayout>
   );
 };
