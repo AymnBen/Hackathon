@@ -1,4 +1,4 @@
-const User = require('../model/users')
+const User = require('../model/Users')
 const asyncHandler = require('express-async-handler')
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcryptjs");

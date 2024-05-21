@@ -24,6 +24,9 @@ return (
           <Route path="/admin/gestion-formateurs" element={<Formateurs/>}/>
           <Route path="/admin/gestion-etablissements" element={<Etablissements/>}/>
           <Route path="/admin/gestion-entreprises" element={<Entreprises/>}/>
+          <Route path="/RegisterEnt" element={<RegisterEnt/>}/>
+          <Route path="/RegisterEtb" element={<RegisterEtb/>}/>
+
         </Routes>
       </BrowserRouter>
    </>
