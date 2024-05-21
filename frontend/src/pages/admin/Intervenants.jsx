@@ -3,6 +3,7 @@ import { FaInfo } from "react-icons/fa";
 import { useEffect, useRef, useState } from "react";
 import etablissementData from "../../data/etablissementData";
 import { FaPen, FaTrash } from "react-icons/fa6";
+import IntervenantInfo from "../../components/IntervenantInfo";
 
 const Intervenants = () => {
   const containerRef = useRef(null);
@@ -38,28 +39,34 @@ const Intervenants = () => {
 
   const handleCloseModal = () => {
     setIsModalOpen(false);
-    setSelectedEtab(null);
   };
 
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setIntervenant((prevIntervenant) => ({
+      ...prevIntervenant,
+      [name]: value,
+    }));
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-
-    setIntervenant({
-      matricule: intervenant.matricule,
-      nom: intervenant.nom,
-      prenom: intervenant.prenom,
-      email: intervenant.email,
-      adresse: intervenant.adresse,
-      telephone: intervenant.telephone,
-      date_naissance: intervenant.date_naissance,
-      genre: intervenant.genre,
-      lieu_affectation: intervenant.lieu_affectation,
-      type_intervenant: intervenant.type_intervenant,
-    })
-
     setIntervenantModal(false);
   };
+  const handleDelete = () => {
+    setIntervenant({
+      matricule: '',
+      nom: '',
+      prenom: '',
+      email: '',
+      adresse: '',
+      telephone: '',
+      date_naissance: '',
+      genre: '',
+      lieu_affectation: '',
+      type_intervenant: '',
+    })
+  }
 
   return (
     <UserLayout>
@@ -84,28 +91,33 @@ const Intervenants = () => {
                         <th scope="col" className="px-6 py-3 text-start font-semibold">Nom</th>
                         <th scope="col" className="px-6 py-3 text-start font-semibold">Matricule</th>
                         <th scope="col" className="px-6 py-3 text-start font-semibold">Email</th>
-                        <th scope="col" className="px-6 py-3 text-start font-semibold">Etablissement</th>
+                        <th scope="col" className="px-6 py-3 text-start font-semibold">Telephone</th>
                         <th scope="col" className="px-6 py-3 text-start font-semibold">Action</th>
                       </tr>
                     </thead>
                     <tbody>
-                      <tr>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-800">{intervenant.nom}</td>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-800">{intervenant.adresse}</td>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-800">{intervenant.email}</td>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-800">{intervenant.telephone}</td>
-                        <td className="px-6 py-4 flex justify-start items-center gap-5 whitespace-nowrap font-medium text-2xl">
-                          <button className="text-[#00BAAF] text-xl" >
-                            <FaInfo />
-                          </button>
-                          <button className="text-[#204AC0] text-xl" onClick={setIntervenantModal(!intervenantModal)}>
-                            <FaPen />
-                          </button>
-                          <button className="text-red-600 text-xl">
-                            <FaTrash />
-                          </button>
-                        </td>
-                      </tr>
+                      {
+                        intervenant && (
+                          <tr>
+                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-800">{intervenant.nom}</td>
+                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-800">{intervenant.matricule}</td>
+                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-800">{intervenant.email}</td>
+                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-800">{intervenant.telephone}</td>
+                            <td className="px-6 py-4 flex justify-start items-center gap-5 whitespace-nowrap font-medium text-2xl">
+                              <button className="text-[#00BAAF] text-xl" onClick={() => handleOpenModal()}>
+                                <FaInfo />
+                              </button>
+                              <button className="text-[#204AC0] text-xl" onClick={() => setIntervenantModal(!intervenantModal)}>
+                                <FaPen />
+                              </button>
+
+                              <button onClick={() => handleDelete()} className="text-red-600 text-xl">
+                                <FaTrash />
+                              </button>
+                            </td>
+                          </tr>
+                        )
+                      }
                     </tbody>
                   </table>
                 </div>
@@ -232,6 +244,7 @@ const Intervenants = () => {
           </div>
         </div>
       )}
+      {isModalOpen && <IntervenantInfo isOpen={isModalOpen} onClose={handleCloseModal} />}
     </UserLayout>
   );
 };
