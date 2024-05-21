@@ -28,13 +28,13 @@ const createIntervenant = asyncHandler(async (req, res) => {
 
 //* Get all Intervenants
 const getIntervenants = asyncHandler(async (req, res) => {
-    const intervenants = await Intervenant.find().populate('diplomes').populate('certifications').populate('competences');
+    const intervenants = await Intervenant.find()
     res.status(200).json(intervenants);
   });
   
   //* Get single Intervenant
   const getIntervenantById = asyncHandler(async (req, res) => {
-    const intervenant = await Intervenant.findById(req.params.id).populate('diplomes').populate('certifications').populate('competences');
+    const intervenant = await Intervenant.findById(req.params.id)
     if (intervenant) {
       res.status(200).json(intervenant);
     } else {

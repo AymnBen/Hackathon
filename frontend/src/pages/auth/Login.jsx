@@ -22,7 +22,7 @@ const Login = () => {
         console.log(user);
         localStorage.setItem('sessionToken', [response.data.token,response.data.user.roles_id]);
         alert("success")
-        // window.location.replace(`http://localhost:5173/admin/liste-des-stagiaires`);
+        window.location.replace(`http://localhost:5173/admin/gestion-intervenants`);
       } else {
           setMessage(response.data.message);
           console.log(response.data.message);
