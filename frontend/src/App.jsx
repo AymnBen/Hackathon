@@ -3,6 +3,10 @@ import HomePage from "./pages/home/HomePage";
 import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
 import Profile from "./pages/auth/Profile";
+import IntervenantForm from "./components/IntervenantLForm";
+import IntervenantModal from "./components/ModalIntervenat";
+import RegisterEnt from "./pages/auth/RegistreEntr";
+import RegisterEtb from "./pages/auth/RegistreEtab";
 
 const App = () => {
 
