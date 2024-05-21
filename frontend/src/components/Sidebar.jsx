@@ -1,5 +1,7 @@
 import { FaRegBuilding } from "react-icons/fa";
 import { MdWork, MdSupervisorAccount } from "react-icons/md";
+import { RiUserSharedFill } from "react-icons/ri";
+import { GiSkills, GiDiploma } from "react-icons/gi";
 import { images } from "../constants";
 
 const Sidebar = () => {
@@ -27,6 +29,24 @@ const Sidebar = () => {
             <a href="#" className="flex items-center gap-3 w-full">
               <FaRegBuilding size={20} />
               <span>Gestion des établissements</span>
+            </a>
+          </li>
+          <li className="w-full">
+            <a href="#" className="flex items-center gap-3 w-full">
+              <RiUserSharedFill size={20} />
+              <span>Gestion des inertvenats</span>
+            </a>
+          </li>
+          <li className="w-full">
+            <a href="#" className="flex items-center gap-3 w-full">
+              <GiSkills size={20} />
+              <span>Gestion des compétences</span>
+            </a>
+          </li>
+          <li className="w-full">
+            <a href="#" className="flex items-center gap-3 w-full">
+              <GiDiploma size={20} />
+              <span>Gestion des certifications</span>
             </a>
           </li>
         </ul>

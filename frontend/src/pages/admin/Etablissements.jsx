@@ -3,6 +3,7 @@ import UserLayout from "../../layouts/UserLayout";
 import { useEffect, useRef, useState } from "react";
 import EtabInfo from "../../components/EtabInfo";
 import etablissementData from "../../data/etablissementData";
+import { FaPen, FaTrash } from "react-icons/fa6";
 
 const Etablissements = () => {
   const containerRef = useRef(null);
@@ -67,9 +68,15 @@ const Etablissements = () => {
                           <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-800">{etab.adresse}</td>
                           <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-800">{etab.email}</td>
                           <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-800">{etab.tel}</td>
-                          <td className="px-6 py-4 flex justify-start gap-5 whitespace-nowrap font-medium text-2xl text-[#00FF00]">
-                            <button onClick={() => handleEtab(etab)}>
+                          <td className="px-6 py-4 flex justify-start items-center gap-5 whitespace-nowrap font-medium text-2xl">
+                            <button className="text-[#00BAAF] text-xl" onClick={() => handleEtab(etab)}>
                               <FaInfo />
+                            </button>
+                            <button className="text-[#204AC0] text-xl" onClick={() => handleEtab(etab)}>
+                              <FaPen />
+                            </button>
+                            <button className="text-red-600 text-xl" onClick={() => handleEtab(etab)}>
+                              <FaTrash />
                             </button>
                           </td>
                         </tr>

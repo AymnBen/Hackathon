@@ -16,18 +16,18 @@ const Profile = () => {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-       
+
         setShowModal(false);
     };
 
     return (
-        <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4">
+        <div id='auth' className="min-h-screen bg-gray-100 flex items-center justify-center p-4">
             <div className="max-w-md w-full bg-white shadow-md rounded-lg">
                 <div className="flex justify-center mt-6">
-                    <img 
-                        src={user.photo} 
-                        alt="Profile" 
-                        className="drop-shadow-lg border-4 border-black rounded-full object-cover h-28 w-28" 
+                    <img
+                        src={user.photo}
+                        alt="Profile"
+                        className="drop-shadow-lg border-4 border-black rounded-full object-cover h-28 w-28"
                     />
                 </div>
                 <div className="text-center mt-4 mb-6">
@@ -51,34 +51,34 @@ const Profile = () => {
                             <h2 className="text-xl font-semibold mb-4">Modifier les informations</h2>
                             <div className="mb-4">
                                 <label htmlFor="fullName" className="block text-sm font-medium text-gray-700">Full Name:</label>
-                                <input 
-                                    type="text" 
-                                    id="fullName" 
+                                <input
+                                    type="text"
+                                    id="fullName"
                                     name="fullName"
-                                    value={user.fullName} 
-                                    onChange={handleInputChange} 
+                                    value={user.fullName}
+                                    onChange={handleInputChange}
                                     className="mt-1 p-2 block w-full border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                                 />
                             </div>
                             <div className="mb-4">
                                 <label htmlFor="email" className="block text-sm font-medium text-gray-700">Email:</label>
-                                <input 
-                                    type="email" 
-                                    id="email" 
+                                <input
+                                    type="email"
+                                    id="email"
                                     name="email"
-                                    value={user.email} 
-                                    onChange={handleInputChange} 
+                                    value={user.email}
+                                    onChange={handleInputChange}
                                     className="mt-1 p-2 block w-full border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                                 />
                             </div>
                             <div className="mb-4">
                                 <label htmlFor="role" className="block text-sm font-medium text-gray-700">Role:</label>
-                                <input 
-                                    type="text" 
-                                    id="role" 
+                                <input
+                                    type="text"
+                                    id="role"
                                     name="role"
-                                    value={user.role} 
-                                    onChange={handleInputChange} 
+                                    value={user.role}
+                                    onChange={handleInputChange}
                                     className="mt-1 p-2 block w-full border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                                 />
                             </div>

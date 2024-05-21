@@ -1,11 +1,11 @@
 import UserLayout from "../../layouts/UserLayout";
 
-const Formateurs = () => {
+const ListeOffre = () => {
   return (
     <UserLayout>
-      Formateurs
+      ListeOffre
     </UserLayout>
   )
 };
 
-export default Formateurs
+export default ListeOffre
