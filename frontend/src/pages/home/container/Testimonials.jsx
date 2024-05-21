@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import Testimonial from "../../../components/Testimonial";
 import { TestimonialsData } from "../../../data/testimonialData";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
+import { images } from "../../../constants";
 
 const Testimonials = () => {
   const [people] = useState(TestimonialsData);
@@ -25,11 +26,12 @@ const Testimonials = () => {
       clearInterval(slider);
     };
   }, [index]);
+
   return (
-    <section id="testimontial" className="w-3/4 mx-auto my-10">
-      <h1 className="text-5xl font-semibold mb-10 w-[513px]">Testimonials about our service</h1>
-      <div id="testimontialFrame" className="relative h-[441px] bg-black">
-        <div className="flex justify-center items-center h-full">
+    <section id="testimonials" className="w-11/12 lg:w-3/4 mx-auto my-10">
+      <h1 className="text-3xl lg:text-5xl font-semibold mb-10 w-full max-w-[513px]">Testimonials about our service</h1>
+      <div id="testimontialFrame" className="relative h-[441px] bg-[url(${images.TestimFrame})]">
+        <div className="flex justify-center items-center h-full overflow-hidden">
           {people.map((person, indexPeople) => {
             const { profileImg, name, jobTitle, testimony } = person;
             let position = "nextSlide";
@@ -42,13 +44,13 @@ const Testimonials = () => {
             return <Testimonial key={indexPeople} position={position} pfp={profileImg} name={name} jobTitle={jobTitle} testimony={testimony} />;
           })}
         </div>
-        <div className="absolute bottom-10 right-10 flex items-center gap-6">
-          <div className="size-14 bg-white rounded-full flex items-center justify-center">
+        <div className="absolute bottom-4 lg:bottom-10 right-4 lg:right-10 flex items-center gap-6">
+          <div className="size-10 lg:size-14 bg-white rounded-full flex items-center justify-center">
             <button onClick={() => setIndex(index - 1)}>
               <FaArrowLeft />
             </button>
           </div>
-          <div className="size-14 bg-white rounded-full flex items-center justify-center">
+          <div className="size-10 lg:size-14 bg-white rounded-full flex items-center justify-center">
             <button onClick={() => setIndex(index + 1)}>
               <FaArrowRight />
             </button>
@@ -56,7 +58,7 @@ const Testimonials = () => {
         </div>
       </div>
     </section>
-  )
+  );
 };
 
-export default Testimonials
+export default Testimonials;

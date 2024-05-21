@@ -10,23 +10,24 @@ const Login = () => {
 
   const handleLogin = async (e) => {
     e.preventDefault()
-    // 
+    //
   }
 
   return (
-    <section className="flex h-screen justify-center gap-10 items-center font-poppins">
-      
-      <div className="w-1/2 h-full">
-        {Message ? (
-                <p className="bg-red-500 text-white mb-3 p-3">
-                    {Message}
-                </p>
-            ) : null}
+    <section id='auth' className="flex h-screen justify-center gap-10 items-center font-poppins">
+
+      <div className="w-1/2 h-[565px] bg-white rounded-xl shadow-sm">
+
         <div className='flex flex-col justify-center items-center h-full w-full'>
           <div className="head text-center">
             <h1 className="text-[40px] text-center font-extrabold mb-1">Welcome back</h1>
             <p className="font-normal text-gray-500">Welcome back! Please enter your details.</p>
           </div>
+          {Message ? (
+                <p className="bg-red-500 text-white my-3 p-3">
+                    {Message}
+                </p>
+            ) : null}
           <div className="form mt-5 w-3/4">
             <form onSubmit={(e) => handleLogin(e)} >
               <div className="email flex flex-col mb-8">

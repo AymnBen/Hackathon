@@ -85,3 +85,11 @@
   font-size: 20px;
   font-style: italic;
 }
+#testimontialFrame{
+  background: url('./assets/Home Page/TestimFrame.svg');
+}
+
+#auth {
+  background: url('./assets/Auth Page/background.png') no-repeat center center;
+  background-size: cover;
+}
