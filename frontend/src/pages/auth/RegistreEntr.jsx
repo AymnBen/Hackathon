@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from 'react-router-dom';
 import { IoMdCheckmark } from "react-icons/io";
 import { FaXmark } from "react-icons/fa6";
+import axios from "axios";
 
 const RegisterEnt = () => {
   const [raison, setRaison] = useState('')
@@ -17,6 +18,7 @@ const RegisterEnt = () => {
   const [Message, setMessage] = useState();
   const [isModalOpen, setIsModalOpen] = useState(false);
 
+  //todo: 
   const isEightOrMoreCharacters = password.length >= 8;
   const hasUppercaseAndLowercase = /[a-z]/.test(password) && /[A-Z]/.test(password);
   const hasSpecialCharacter = /[!@#$%^&*(),.?":{}|<>]/.test(password);
@@ -63,9 +65,25 @@ const RegisterEnt = () => {
         password: password,
         raison:raison,
         site:site,
-        representant
+        representant:repr,
+        telephone1:tele,
+        telephone2:tele1,
+        telephone3:tele2,
       };
-  }}
+      try {
+        const response = await axios.post('http://127.0.0.1:9000/api/entreprise/signup', userData);
+
+        if (response.data.user) {
+          window.location.replace(`http://localhost:5173/login`);
+        } else {
+          setMessage(response.data.message);
+        }
+      } catch (error) {
+        console.error('Error fetching data:', error);
+        setMessage("Registration failed. Please try again.");
+      }
+    }
+  }
 
   return (
     <section id="auth" className="flex h-screen justify-center items-center font-poppins bg-gray-100">
