@@ -10,7 +10,26 @@ const Login = () => {
 
   const handleLogin = async (e) => {
     e.preventDefault()
-    //
+    const userData = {
+      email: email,
+      password: password
+    };
+    try {
+      const response = await axios.post('http://127.0.0.1:9000/api/auth/login', userData);
+
+      if (response.data.token) {
+        const user =response.data
+        console.log(user);
+        localStorage.setItem('sessionToken', response.data.token);
+        alert('succes')
+      } else {
+          setMessage(response.data.message);
+          console.log(response.data.message);
+      }
+    } catch (error) {
+        console.error('Error fetching data:', error);
+        setMessage("Login failed. Please try again.");
+    }
   }
 
   return (

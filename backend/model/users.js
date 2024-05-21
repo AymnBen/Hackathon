@@ -2,10 +2,10 @@ const mongoose = require('mongoose');
 const Schema = mongoose.Schema;
 
 const UserSchema = new Schema({
-  // roles_id: { 
-  //   type: Schema.Types.ObjectId, 
-  //   ref: 'Roles' 
-  // },
+  roles_id: { 
+    type: Schema.Types.ObjectId, 
+    ref: 'Roles' 
+  },
   nom:{ 
     type: String, 
     required: true, 

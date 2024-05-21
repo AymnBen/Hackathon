@@ -1,9 +1,13 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from 'react-router-dom';
 import { IoMdCheckmark } from "react-icons/io";
 import { FaXmark } from "react-icons/fa6";
+import axios from "axios";
+import Swal from 'sweetalert2';
 
 const RegisterEtb = () => {
+  const [Regions, setRegions] = useState([])
+
   const [nom, setNom] = useState('');
   const [adresse, setAdresse] = useState('');
   const [email, setEmail] = useState('');
@@ -33,10 +37,90 @@ const RegisterEtb = () => {
   const handleCloseModal = () => {
     setIsModalOpen(false);
   };
+  const userData = {
+    nom: nom,
+    email: email,
+    password: password,
+    nom_efp:efp,
+    adresse:adresse,
+    ville:ville,
+    tel:tele,
+    status:status,
+    regions_id:region,
+  };
+  console.log(userData);
 
+  useEffect(() => {
+    const fetchUsers = async () => {
+      try {
+        const response1 = await axios.get(`http://127.0.0.1:9000/api/regions/getRegions`);
+        setRegions(response1.data);
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
+    };
+
+    fetchUsers()
+  }, [])
   const handleRegister = async (e) => {
     e.preventDefault();
-    // Handle registration logic
+    const emptyFields = [
+      nom,
+      adresse,
+      email,
+      efp,
+      ville,
+      region,
+      status,
+      tele,
+      password,
+      Confirpassword
+    ].filter(field => field === '').length > 0;
+
+    if (emptyFields) {
+      Swal.fire({
+        iconColor: "green",
+        icon: "error",
+        title: "Oops…",
+        text: "Please fill in all required fields.",
+        confirmButtonColor: "#204AC0"
+      });
+      return;
+    } else if (password !== Confirpassword) {
+      Swal.fire({
+        iconColor: "red",
+        icon: "error",
+        title: "Oops…",
+        text: "password and confirm password do not match.",
+        confirmButtonColor: "#204AC0"
+      });
+      return;
+    } else {
+      const userData = {
+        nom: nom,
+        email: email,
+        password: password,
+        nom_efp:efp,
+        adresse:adresse,
+        ville:ville,
+        tel:tele,
+        status:status,
+        regions_id:region,
+      };
+      console.log(userData);
+      try {
+        const response = await axios.post('http://127.0.0.1:9000/api/etablissements/signup', userData);
+
+        if (response.data.user) {
+          window.location.replace(`http://localhost:5173/login`);
+        } else {
+          setMessage(response.data.message);
+        }
+      } catch (error) {
+        console.error('Error fetching data:', error);
+        setMessage("Registration failed. Please try again.");
+      }
+    }
   }
 
   return (
@@ -80,7 +164,15 @@ const RegisterEtb = () => {
               </div>
               <div className="flex flex-col mb-4">
                 <label htmlFor="region" className="text-gray-600 mb-1">Region</label>
-                <input type="text" name="region" className="border border-gray-300 text-gray-600 py-2 px-4 rounded-lg bg-white outline-none w-80" placeholder="Region" onChange={(e) => setRegion(e.target.value)} />
+                <select name="" id="" onChange={(e) => setRegion(e.target.value)}>
+                  <option disabled selected>select </option>
+                  {Regions.map((r,i)=>
+                  <option key={i} value={r._id}>
+                    {r.nom_region}
+                  </option>
+                  )}
+                </select>
+                
               </div>
               <div className="flex flex-col mb-4">
                 <label htmlFor="efp" className="text-gray-600 mb-1">EFP</label>

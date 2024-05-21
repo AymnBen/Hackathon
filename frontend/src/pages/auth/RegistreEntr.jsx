@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { IoMdCheckmark } from "react-icons/io";
 import { FaXmark } from "react-icons/fa6";
 import axios from "axios";
+import Swal from 'sweetalert2';
 
 const RegisterEnt = () => {
   const [raison, setRaison] = useState('')

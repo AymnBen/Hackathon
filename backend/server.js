@@ -5,6 +5,8 @@ const authRoute = require('./routes/authRoute');
 const entrepriseRoute = require('./routes/entreprisesRoute');
 const etablissementRoutes = require('./routes/etablissementRoutes');
 const regionRoutes = require('./routes/regionRoutes');
+const rolesRoutes = require('./routes/rolesRoute');
+const intervenantRoutes = require('./routes/intervenantRoutes');
 const cors = require('cors');
 
 const app = express();
@@ -19,6 +21,8 @@ app.use('/api/auth', authRoute);
 app.use('/api/entreprise', entrepriseRoute);
 app.use('/api/etablissements', etablissementRoutes);
 app.use('/api/regions', regionRoutes);
+app.use('/api/roles', rolesRoutes);
+app.use('/api/intervenant', intervenantRoutes);
 
 
 app.listen(port, () => {

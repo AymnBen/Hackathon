@@ -6,7 +6,7 @@ const bcrypt = require('bcryptjs');
 //* SignUp
 const SignUp = asyncHandler(async (req, res) => {
   const { nom, email, password, raison, site, representant, telephone1, telephone2, telephone3 } = req.body;
-  
+  const roles_id='664ccf111ecf1cfa697566f5';
   // Check if the email is already taken
   const takenEmail = await User.findOne({ email });
   if (takenEmail) {
@@ -15,8 +15,18 @@ const SignUp = asyncHandler(async (req, res) => {
 
   const hashedPassword = await bcrypt.hash(password, 10);
 
+  // Create User
+  const user = new User({
+    nom,
+    email,
+    password: hashedPassword,
+    roles_id:roles_id
+  });
+  await user.save();
+
   // Create Entreprise
-  const entreprise = await Entreprise.create({
+  const entreprise = new Entreprise({
+    users_id: user._id,
     email,
     password: hashedPassword,
     raison,
@@ -26,15 +36,9 @@ const SignUp = asyncHandler(async (req, res) => {
     telephone2,
     telephone3
   });
+  await entreprise.save();
 
-  const user = await User.create({
-    _id: entreprise._id,
-    nom,
-    email,
-    password: hashedPassword
-  });
-
-  if (user) {
+  if (user && entreprise) {
     res.status(201).json({
       user,
       entreprise
@@ -45,6 +49,5 @@ const SignUp = asyncHandler(async (req, res) => {
 });
 
 module.exports = {
-  SignUp,
- 
+  SignUp
 };
