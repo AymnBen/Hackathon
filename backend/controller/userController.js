@@ -95,6 +95,8 @@ const updatePassword = asyncHandler(async (req, res) => {
   
     res.json({ message: 'Password updated successfully' });
   });
+
+  //todo : reset password by email using nodemailer 
   module.exports = {
     SignUp,
     Login,

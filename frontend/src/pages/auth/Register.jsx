@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Link } from 'react-router-dom';
 import { IoMdCheckmark } from "react-icons/io";
 import { FaXmark } from "react-icons/fa6";
+import Swal from 'sweetalert2';
+import axios from 'axios';
 
 const Register = () => {
   const [username, setUsername] = useState('')
@@ -31,7 +33,45 @@ const Register = () => {
 
   const handleRegister = async (e) => {
     e.preventDefault()
-    // 
+    const emptyFields = [username, email, password,Confirpassword].filter(field => field === '').length > 0;
+
+    if (emptyFields) {
+      Swal.fire({
+        iconColor: "green",
+        icon: "error",
+        title: "Oops…",
+        text: "Please fill in all required fields.",
+        confirmButtonColor: "#204AC0"
+      });
+      return;
+    } else if (password !== Confirpassword) {
+      Swal.fire({
+        iconColor: "red",
+        icon: "error",
+        title: "Oops…",
+        text: "password and confirm password do not match.",
+        confirmButtonColor: "#204AC0"
+      });
+      return;
+    } else {
+      const userData = {
+        nom: username,
+        email: email,
+        password: password
+      };
+      try {
+        const response = await axios.post('http://127.0.0.1:9000/api/auth/signup', userData);
+
+        if (response.data.user) {
+          window.location.replace(`http://localhost:5173/login`);
+        } else {
+          setMessage(response.data.message);
+        }
+      } catch (error) {
+        console.error('Error fetching data:', error);
+        setMessage("Registration failed. Please try again.");
+      }
+    } 
   }
   return (
     <div>
