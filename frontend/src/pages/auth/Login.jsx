@@ -56,6 +56,7 @@ const Login = () => {
               <div className="password flex flex-col mb-8">
                 <label htmlFor="password" className="text-[#6B778C] mb-1 ml-4 font-medium">Password</label>
                 <input type="password" name="password" className="border border-[#C4C4C4] text-gray-600 py-2 px-4 rounded-lg outline-none" placeholder="Enter your password" onChange={e => setPassword(e.target.value)} />
+                <p className='text-center mt-4 font-medium'> <Link to={'/forget'} className='underline text-gray-500'>Mot de passe oublié ?</Link></p>
               </div>
               <button type="submit" className="w-full py-2 bg-[#204AC0] text-white rounded-xl font-medium">Login</button>
               <p className='text-center mt-4 font-medium'>Don't have an account? <Link to={'/register'} className='underline text-gray-500'>Sign up!</Link></p>

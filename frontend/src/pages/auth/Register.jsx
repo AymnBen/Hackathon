@@ -133,7 +133,7 @@ const Register = () => {
                   </div>
                 </div>
               </div>
-
+              
               <button onClick={isModalOpen ? handleCloseModal : handleOpenModal} className="w-full py-2 bg-[#204AC0] text-white rounded-xl font-medium">Create an account</button>
             </form>
           </div>

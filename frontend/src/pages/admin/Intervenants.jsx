@@ -1,15 +1,26 @@
 import UserLayout from "../../layouts/UserLayout";
 import { FaInfo } from "react-icons/fa";
 import { useEffect, useRef, useState } from "react";
-import EtabInfo from "../../components/EtabInfo";
 import etablissementData from "../../data/etablissementData";
 import { FaPen, FaTrash } from "react-icons/fa6";
 
 const Intervenants = () => {
-
   const containerRef = useRef(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedEtab, setSelectedEtab] = useState(null);
+  const [intervenantModal, setIntervenantModal] = useState(false);
+
+  const [intervenant, setIntervenant] = useState({
+    matricule: 'MAT123',
+    nom: 'test',
+    prenom: 'test',
+    email: 'test@gmail.com',
+    adresse: 'test',
+    telephone: '0629292929',
+    date_naissance: '2001-09-01',
+    genre: 'M',
+    lieu_affectation: 'Casablanca, Isfo',
+    type_intervenant: 'interne',
+  });
 
   useEffect(() => {
     const containerHeight = containerRef.current.clientHeight;
@@ -25,15 +36,35 @@ const Intervenants = () => {
     setIsModalOpen(true);
   };
 
-  const handleEtab = (etab) => {
-    setSelectedEtab(etab);
-    handleOpenModal();
-  };
-
   const handleCloseModal = () => {
     setIsModalOpen(false);
     setSelectedEtab(null);
   };
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setIntervenant({ ...intervenant, [name]: value });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    
+    setIntervenant({
+      matricule: intervenant.matricule,
+      nom: intervenant.nom,
+      prenom: intervenant.prenom,
+      email: intervenant.email,
+      adresse: intervenant.adresse,
+      telephone: intervenant.telephone,
+      date_naissance: intervenant.date_naissance,
+      genre: intervenant.genre,
+      lieu_affectation: intervenant.lieu_affectation,
+      type_intervenant: intervenant.type_intervenant,
+    })
+
+    setIntervenantModal(false);
+  };
+
   return (
     <UserLayout>
       <section className="px-10 mt-10">
@@ -62,25 +93,23 @@ const Intervenants = () => {
                       </tr>
                     </thead>
                     <tbody>
-                      {etablissementData.map((etab, index) => (
-                        <tr key={index}>
-                          <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-800">{etab.nom}</td>
-                          <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-800">{etab.adresse}</td>
-                          <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-800">{etab.email}</td>
-                          <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-800">{etab.tel}</td>
-                          <td className="px-6 py-4 flex justify-start items-center gap-5 whitespace-nowrap font-medium text-2xl">
-                            <button className="text-[#00BAAF] text-xl" onClick={() => handleEtab(etab)}>
-                              <FaInfo />
-                            </button>
-                            <button className="text-[#204AC0] text-xl" onClick={() => handleEtab(etab)}>
-                              <FaPen />
-                            </button>
-                            <button className="text-red-600 text-xl" onClick={() => handleEtab(etab)}>
-                              <FaTrash />
-                            </button>
-                          </td>
-                        </tr>
-                      ))}
+                      <tr>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-800">{intervenant.nom}</td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-800">{intervenant.adresse}</td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-800">{intervenant.email}</td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-800">{intervenant.telephone}</td>
+                        <td className="px-6 py-4 flex justify-start items-center gap-5 whitespace-nowrap font-medium text-2xl">
+                          <button className="text-[#00BAAF] text-xl" >
+                            <FaInfo />
+                          </button>
+                          <button className="text-[#204AC0] text-xl" onClick={setIntervenantModal(!intervenantModal)}>
+                            <FaPen />
+                          </button>
+                          <button className="text-red-600 text-xl">
+                            <FaTrash />
+                          </button>
+                        </td>
+                      </tr>
                     </tbody>
                   </table>
                 </div>
@@ -89,8 +118,126 @@ const Intervenants = () => {
           </div>
         </div>
       </section>
+      {intervenantModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center">
+          <div className="bg-white p-4 rounded-lg">
+            <h2 className="text-xl mb-4">Modifier Intervenant</h2>
+            <form onSubmit={handleSubmit} className="grid grid-cols-3 gap-5">
+              <div className="mb-2">
+                <label>Matricule:</label>
+                <input
+                  type="text"
+                  name="matricule"
+                  value={intervenant.matricule}
+                  onChange={handleChange}
+                  className="p-2 border rounded w-full"
+                />
+              </div>
+              <div className="mb-2">
+                <label>Nom:</label>
+                <input
+                  type="text"
+                  name="nom"
+                  value={intervenant.nom}
+                  onChange={handleChange}
+                  className="p-2 border rounded w-full"
+                />
+              </div>
+              <div className="mb-2">
+                <label>Prénom:</label>
+                <input
+                  type="text"
+                  name="prenom"
+                  value={intervenant.prenom}
+                  onChange={handleChange}
+                  className="p-2 border rounded w-full"
+                />
+              </div>
+              <div className="mb-2">
+                <label>Email:</label>
+                <input
+                  type="email"
+                  name="email"
+                  value={intervenant.email}
+                  onChange={handleChange}
+                  className="p-2 border rounded w-full"
+                />
+              </div>
+              <div className="mb-2">
+                <label>Adresse:</label>
+                <input
+                  type="text"
+                  name="adresse"
+                  value={intervenant.adresse}
+                  onChange={handleChange}
+                  className="p-2 border rounded w-full"
+                />
+              </div>
+              <div className="mb-2">
+                <label>Téléphone:</label>
+                <input
+                  type="text"
+                  name="telephone"
+                  value={intervenant.telephone}
+                  onChange={handleChange}
+                  className="p-2 border rounded w-full"
+                />
+              </div>
+              <div className="mb-2">
+                <label>Date de Naissance:</label>
+                <input
+                  type="date"
+                  name="date_naissance"
+                  value={intervenant.date_naissance}
+                  onChange={handleChange}
+                  className="p-2 border rounded w-full"
+                />
+              </div>
+              <div className="mb-2">
+                <label>Genre:</label>
+                <select
+                  name="genre"
+                  value={intervenant.genre}
+                  onChange={handleChange}
+                  className="p-2 border rounded w-full"
+                >
+                  <option value="M">Homme</option>
+                  <option value="F">Femme</option>
+                  <option value="A">Autre</option>
+                </select>
+              </div>
+              <div className="mb-2">
+                <label>Lieu d'Affectation:</label>
+                <input
+                  type="text"
+                  name="lieu_affectation"
+                  value={intervenant.lieu_affectation}
+                  onChange={handleChange}
+                  className="p-2 border rounded w-full"
+                />
+              </div>
+              <div className="mb-2">
+                <label>Type:</label>
+                <select
+                  name="type_intervenant"
+                  value={intervenant.type_intervenant}
+                  onChange={handleChange}
+                  className="p-2 border rounded w-full"
+                >
+                  <option value="interne">Interne</option>
+                  <option value="externe">Externe</option>
+                </select>
+              </div>
+              <div className="flex justify-end mt-4">
+                <button onClick={() => setIntervenantModal(false)} className="bg-gray-500 text-white p-2 rounded mr-2">Annuler</button>
+                <button type="submit" className="bg-blue-500 text-white p-2 rounded">Sauvegarder</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </UserLayout>
-  )
+  );
 };
 
-export default Intervenants
+export default Intervenants;
