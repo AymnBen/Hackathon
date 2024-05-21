@@ -20,8 +20,8 @@ const Login = () => {
       if (response.data.token) {
         const user =response.data
         console.log(user);
-        localStorage.setItem('sessionToken', response.data.token);
-        alert('succes')
+        localStorage.setItem('sessionToken', [response.data.token,response.data.user.roles_id]);
+        window.location.replace(`http://localhost:5173/admin/liste-des-stagiaires`);
       } else {
           setMessage(response.data.message);
           console.log(response.data.message);
