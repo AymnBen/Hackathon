@@ -11,6 +11,7 @@ import RegisterEnt from "./pages/auth/RegistreEntr";
 import RegisterEtb from "./pages/auth/RegistreEtab";
 import Entreprises from "./pages/admin/Entreprises";
 import Intervenants from "./pages/admin/Intervenants";
+import ForgotPassword from "./pages/forgotmdp/Forgotpwd";
 
 const App = () => {
 
@@ -28,6 +29,7 @@ return (
           <Route path="/admin/gestion-intervenants" element={<Intervenants/>}/>
           <Route path="/RegisterEnt" element={<RegisterEnt/>}/>
           <Route path="/RegisterEtb" element={<RegisterEtb/>}/>
+          <Route path="/forget" element={<ForgotPassword/>}/>
           <Route path="/entreprise-form" element={<RegisterEnt/>}/>
           <Route path="/etablissement-form" element={<RegisterEtb/>}/>
           <Route path="/intervenants-form" element={<IntervenantForm/>}/>
