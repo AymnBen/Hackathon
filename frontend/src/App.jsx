@@ -5,6 +5,10 @@ import Register from "./pages/auth/Register";
 import Profile from "./pages/auth/Profile";
 import Formateurs from "./pages/admin/Formateurs";
 import Etablissements from "./pages/admin/Etablissements";
+import IntervenantForm from "./components/IntervenantLForm";
+import IntervenantModal from "./components/ModalIntervenat";
+import RegisterEnt from "./pages/auth/RegistreEntr";
+import RegisterEtb from "./pages/auth/RegistreEtab";
 
 const App = () => {
 
