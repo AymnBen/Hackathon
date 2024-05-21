@@ -5,9 +5,11 @@ import { FaXmark } from "react-icons/fa6";
 
 const RegisterEnt = () => {
   const [raison, setRaison] = useState('')
+  const [nom, setNom] = useState('')
   const [repr, setRepre] = useState('')
   const [email, setEmail] = useState('')
   const [tele, setTele] = useState('')
+  const [site, setSite] = useState('')
   const [tele1, setTele1] = useState('')
   const [tele2, setTele2] = useState('')
   const [password, setPassword] = useState('')
@@ -34,8 +36,36 @@ const RegisterEnt = () => {
 
   const handleRegister = async (e) => {
     e.preventDefault();
-    // Handle registration logic
-  }
+    const emptyFields = [raison, email,repr,tele, password, Confirpassword].filter(field => field === '').length > 0;
+
+    if (emptyFields) {
+      Swal.fire({
+        iconColor: "green",
+        icon: "error",
+        title: "Oops…",
+        text: "Please fill in all required fields.",
+        confirmButtonColor: "#204AC0"
+      });
+      return;
+    } else if (password !== Confirpassword) {
+      Swal.fire({
+        iconColor: "red",
+        icon: "error",
+        title: "Oops…",
+        text: "password and confirm password do not match.",
+        confirmButtonColor: "#204AC0"
+      });
+      return;
+    } else {
+      const userData = {
+        nom: nom,
+        email: email,
+        password: password,
+        raison:raison,
+        site:site,
+        representant
+      };
+  }}
 
   return (
     <section id="auth" className="flex h-screen justify-center items-center font-poppins bg-gray-100">
@@ -52,6 +82,10 @@ const RegisterEnt = () => {
               <p className="text-gray-500">Already have an account? <Link to={'/login'} className='underline'>Log in</Link></p>
             </div>
             <form className='grid grid-cols-2 gap-4' onSubmit={handleRegister}>
+            <div className="flex flex-col mb-4">
+                <label htmlFor="Confirpassword" className="text-gray-600 mb-1">Nom</label>
+                <input type="text" name="Confirpassword" className="border border-gray-300 text-gray-600 py-2 px-4 rounded-lg bg-white outline-none w-80" placeholder="Adresse" value={nom} onChange={e => setNom(e.target.value)} />
+              </div>
               <div className="flex flex-col mb-4">
                 <label htmlFor="raison" className="text-gray-600 mb-1">Raison social</label>
                 <input type="text" name="raison" className="border border-gray-300 text-gray-600 py-2 px-4 rounded-lg bg-white outline-none w-80" placeholder="Raison social" onChange={(e) => setRaison(e.target.value)} />
@@ -62,7 +96,7 @@ const RegisterEnt = () => {
               </div>
               <div className="flex flex-col mb-4">
                 <label htmlFor="siteWeb" className="text-gray-600 mb-1">Site web</label>
-                <input type="text" name="siteWeb" className="border border-gray-300 text-gray-600 py-2 px-4 rounded-lg bg-white outline-none w-80" placeholder="Exemple : https://isgi.ma" />
+                <input type="text" name="siteWeb" className="border border-gray-300 text-gray-600 py-2 px-4 rounded-lg bg-white outline-none w-80" placeholder="Exemple : https://isgi.ma" onChange={(e) => setSite(e.target.value)} />
               </div>
               <div className="flex flex-col mb-4">
                 <label htmlFor="tele" className="text-gray-600 mb-1">Téléphone 1</label>
@@ -88,10 +122,7 @@ const RegisterEnt = () => {
                 <label htmlFor="Confirpassword" className="text-gray-600 mb-1">Confirm Password</label>
                 <input type="password" name="Confirpassword" className="border border-gray-300 text-gray-600 py-2 px-4 rounded-lg bg-white outline-none w-80" placeholder="Confirm password" value={Confirpassword} onChange={e => setConfirPassword(e.target.value)} />
               </div>
-              <div className="flex flex-col mb-4">
-                <label htmlFor="Confirpassword" className="text-gray-600 mb-1">Adresse</label>
-                <input type="text" name="Confirpassword" className="border border-gray-300 text-gray-600 py-2 px-4 rounded-lg bg-white outline-none w-80" placeholder="Adresse" value={Confirpassword} onChange={e => setConfirPassword(e.target.value)} />
-              </div>
+              
               
               <div className="col-span-2">
                 <button onClick={isModalOpen ? handleCloseModal : handleOpenModal} className="w-full py-2 bg-blue-600 text-white rounded-lg font-medium">Create an account</button>

@@ -4,8 +4,13 @@ const entreprisesSchema = new mongoose.Schema({
   users_id: { type: mongoose.Schema.Types.ObjectId, ref: 'Users' },
   raison: String,
   email: String,
+  password: { 
+    type:String,
+    required:true 
+
+  },
   site: String,
-  logo: String,
+//todo:   logo: String,
   status: Number,
   created_at: { type: Date, default: Date.now },
   update_at: { type: Date, default: Date.now },
